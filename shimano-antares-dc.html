@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Review Shimano Antares DC - Valora Blog</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- CSS UTAMA (SAMA PERSIS DENGAN INDEX.HTML) --- */
+        :root { --primary: #a71666; --secondary: #d31638; --accent: #c5dfdf; --bg-dark: #050505; --glass-border: rgba(197, 223, 223, 0.1); }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: var(--bg-dark); color: white; scroll-behavior: smooth; }
+        
+        /* Navbar Customization (SAMA PERSIS) */
+        .navbar { background: rgba(5, 5, 5, 0.85); backdrop-filter: blur(15px); border-bottom: 1px solid var(--glass-border); padding: 15px 0; transition: all 0.3s; }
+        .navbar-brand { font-weight: 800; color: white !important; font-size: 1.5rem; cursor: pointer; }
+        .nav-link { color: rgba(255, 255, 255, 0.7) !important; font-weight: 500; transition: 0.3s; cursor: pointer; }
+        .nav-link:hover, .nav-link.active { color: white !important; opacity: 1; }
+
+        /* Custom Buttons (SAMA PERSIS) */
+        .btn-primary-custom { background: linear-gradient(90deg, var(--primary), var(--secondary)); color: white; border: none; border-radius: 50px; padding: 10px 30px; font-weight: 700; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(167, 22, 102, 0.4); }
+        .btn-primary-custom:hover { color: white; transform: translateY(-2px); box-shadow: 0 8px 25px rgba(211, 22, 56, 0.6); }
+        .btn-outline-custom { background: transparent; border: 2px solid var(--glass-border); color: var(--accent); border-radius: 50px; padding: 10px 30px; font-weight: 600; }
+        .btn-outline-custom:hover { border-color: var(--accent); background: rgba(197, 223, 223, 0.1); color: white; }
+
+        /* Style Tambahan Artikel */
+        .glass-card { background: linear-gradient(145deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.01)); border: 1px solid var(--glass-border); border-radius: 24px; padding: 20px; backdrop-filter: blur(20px); transition: 0.3s; }
+        .article-content { font-size: 1.1rem; line-height: 1.8; color: rgba(255,255,255,0.9); }
+        .article-content h2 { margin-top: 40px; margin-bottom: 20px; color: white; font-weight: 700; }
+        .article-content h3 { margin-top: 30px; margin-bottom: 15px; color: var(--accent); font-weight: 600; }
+        .toc-box { background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); border-radius: 15px; padding: 20px; margin-bottom: 30px; }
+        .toc-list { list-style: none; padding-left: 0; margin-top: 15px; display: none; }
+        .toc-list.show { display: block; }
+        .toc-list li a { color: var(--accent); opacity: 0.8; text-decoration:none; }
+        .toc-list li a:hover { opacity: 1; color: var(--primary); }
+        .read-also { border-left: 4px solid var(--secondary); background: rgba(211, 22, 56, 0.1); padding: 15px 20px; margin: 30px 0; }
+        blockquote { font-size: 1.3rem; font-style: italic; color: white; border-left: 4px solid var(--primary); background: linear-gradient(90deg, rgba(167, 22, 102, 0.1), transparent); padding: 20px; margin: 40px 0; }
+        .share-btn { width: 40px; height: 40px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; border: 1px solid rgba(255,255,255,0.2); margin-right: 10px; color:white; text-decoration:none; transition: 0.3s; }
+        .share-wa:hover { background: #25D366; border-color: #25D366; }
+        .img-caption { text-align: center; font-size: 0.9rem; color: gray; margin-top: 5px; margin-bottom: 30px; font-style: italic; }
+        
+        /* Footer */
+        footer { background: #020202; border-top: 1px solid #111; }
+        
+        /* Float Button */
+        .fab-container { position: fixed; bottom: 30px; right: 30px; z-index: 9999; display: flex; flex-direction: column; gap: 15px; align-items: center; }
+        .fab-btn { width: 50px; height: 50px; border-radius: 50%; border: none; display: flex; align-items: center; justify-content: center; font-size: 24px; color: white; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4); cursor: pointer; transition: all 0.3s; text-decoration: none; }
+        .fab-whatsapp { background-color: #25D366; }
+        
+        a { text-decoration: none; color: inherit; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg fixed-top navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <span style="color: var(--primary);">❖</span> Valora
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#highlights">Features</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="blog.html">Blog</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#testimonials">Reviews</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#about">About Us</a></li>
+                </ul>
+                <div class="d-flex gap-2 mt-3 mt-lg-0">
+                    <button class="btn btn-outline-custom btn-sm">Log In</button>
+                    <button class="btn btn-primary-custom btn-sm">Sign Up</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <header class="pt-5 mt-5 pb-5">
+        <div class="container pt-4">
+            <div class="row justify-content-center">
+                <div class="col-lg-8 text-center">
+                    <span class="badge bg-secondary mb-3 px-3 py-2 rounded-pill">Gear Review</span>
+                    <h1 class="fw-bold display-5 mb-4">Shimano Antares DC: Partner Mewah untuk Blusukan ke Hutan</h1>
+                    <div class="d-flex justify-content-center align-items-center gap-3 text-white-50">
+                        <span><i class="far fa-user me-1"></i> Penulis Tamu</span>
+                        <span>•</span>
+                        <span><i class="far fa-calendar me-1"></i> 12 Feb 2026</span>
+                    </div>
+                </div>
+            </div>
+            <div class="row justify-content-center mt-4">
+                <div class="col-lg-10">
+                    <img src="https://images.unsplash.com/photo-1542359649-31e03cd4d909?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="w-100 rounded-4 shadow-lg" alt="Shimano Antares DC">
+                    <p class="img-caption">Shimano Antares DC, reel sultan dengan performa monster.</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="pb-5">
+        <div class="container">
+            <div class="row justify-content-center">
+                
+                <div class="col-lg-1 d-none d-lg-block">
+                    <div class="position-sticky" style="top: 100px;">
+                        <p class="small text-white-50 fw-bold mb-3">SHARE</p>
+                        <div class="d-flex flex-column gap-3">
+                            <a href="https://wa.me/6285784891585?text=Review%20Shimano%20Antares%20DC%20Keren!" target="_blank" class="share-btn share-wa"><i class="fab fa-whatsapp"></i></a>
+                            <a href="#" class="share-btn share-fb"><i class="fab fa-facebook-f"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-8 article-content">
+                    <div class="toc-box">
+                        <div class="d-flex justify-content-between cursor-pointer" onclick="toggleToc()" style="cursor: pointer;">
+                            <h5 class="fw-bold mb-0 text-white">Daftar Isi</h5><i class="fas fa-chevron-down text-white-50" id="toc-icon"></i>
+                        </div>
+                        <ul class="toc-list" id="toc-content"></ul>
+                    </div>
+
+                    <p class="lead">Setelah Minggu kemarin diisi dengan strike, zonk, dan drama jalan kaki masuk hutan, satu hal yang kepikiran terus setelah sampai rumah—selain betis yang pegal—adalah: alat mancing itu ternyata ngaruh banget. Serius.</p>
+
+                    <p>Dulu saya penganut aliran "yang penting skill", tapi setelah merasakan sendiri bedanya, saya harus akui kalau gear yang mumpuni itu investasi kebahagiaan.</p>
+
+                    <h2>1. Kesan Pertama: Antara Ragu dan Penasaran</h2>
+                    <p>Joran dan reel yang kemarin saya gunakan adalah <strong>Shimano Antares DC</strong>. Buat saya pribadi, ini bukan sekadar alat pancing, tapi sebuah masterpiece teknologi yang rasanya sangat “niat” dibuat. Nyaman dipakai, bandel, dan harganya masih masuk akal.</p>
+
+                    <h2>2. Sihir Digital: Sistem DC Brake</h2>
+                    <p>Mari kita bahas fitur yang jadi jualan utamanya. Salah satu kelebihan mutlak dari Shimano Antares DC adalah Sistem Digital Control (DC) Brake. Sistem ini menggunakan mikrokomputer canggih yang bisa mendeteksi putaran spool sampai sekitar 1.000 kali per detik.</p>
+
+                    <div class="read-also rounded">
+                        <span class="text-white">Baca Juga:</span> <a href="misteri-gabus-hutan.html">Cerita Mancing: Misteri Gabus Hutan</a>
+                    </div>
+
+                    <h2>3. Jarak Lempar dan Akurasi</h2>
+                    <p>Soal jarak lemparan, Antares DC ini juga nggak main-main. Kemarin saya coba melempar soft frog ke seberang rawa yang jaraknya lumayan jauh. Umpan bisa terlempar jauh dengan tetap presisi.</p>
+
+                    <blockquote>"Bunyi desingan digital 'Wiiiinnggg' saat lure melesat itu... ah, itu racun yang manis banget di telinga."</blockquote>
+
+                    <h2>4. Ketangguhan di Medan Tempur</h2>
+                    <p>Dari sisi konstruksi, <strong>Body Hagane</strong> jadi salah satu nilai jual utama. Bodi metalnya terasa kokoh dan solid banget. Nggak ada kesan ringkih, goyang, atau murahan plastik.</p>
+
+                    <h2>Kesimpulan: Worth It Nggak?</h2>
+                    <p>Kalau ditanya apakah Shimano Antares DC worth it atau nggak, jawabannya balik lagi ke kebutuhan. Buat saya yang sering mancing di spot liar, reel ini layak dipertimbangkan.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="fab-container">
+        <a href="https://wa.me/6285784891585" target="_blank" class="fab-btn fab-whatsapp"><i class="fab fa-whatsapp"></i></a>
+    </div>
+
+    <footer class="text-center py-4 border-top border-secondary mt-5"><small class="text-white-50">&copy; 2026 Valora.</small></footer>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const tocList = document.getElementById("toc-content");
+            document.querySelectorAll(".article-content h2, .article-content h3").forEach((header, index) => {
+                header.id = "heading-" + index;
+                const li = document.createElement("li");
+                const a = document.createElement("a");
+                a.href = "#" + header.id;
+                a.textContent = header.textContent;
+                if (header.tagName === "H3") a.style.paddingLeft = "20px";
+                li.appendChild(a);
+                tocList.appendChild(li);
+            });
+        });
+        function toggleToc() { document.getElementById("toc-content").classList.toggle("show"); }
+    </script>
+</body>
+</html>
