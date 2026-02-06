@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reviews - Valora</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* --- CUSTOM VARIABLES & OVERRIDES --- */
+        :root {
+            --primary: #a71666;
+            --secondary: #d31638;
+            --accent: #c5dfdf;
+            --bg-dark: #050505;
+            --glass-border: rgba(197, 223, 223, 0.1);
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-dark);
+            color: white;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Navbar Customization */
+        .navbar {
+            background: rgba(5, 5, 5, 0.85);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 15px 0;
+            transition: all 0.3s;
+        }
+
+        .navbar-brand {
+            font-weight: 800;
+            color: white !important;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .nav-link {
+            color: rgba(255, 255, 255, 0.7) !important;
+            font-weight: 500;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: white !important;
+            opacity: 1;
+        }
+
+        /* WhatsApp Button (Inline) */
+        .btn-wa-inline {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(37, 211, 102, 0.1);
+            color: #25D366;
+            border: 1px solid rgba(37, 211, 102, 0.3);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.3s;
+            margin-top: 15px;
+        }
+
+        .btn-wa-inline:hover {
+            background: #25D366;
+            color: black;
+        }
+
+        /* --- FLOATING ACTION BUTTONS --- */
+        .fab-container {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .fab-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: white;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-decoration: none;
+        }
+
+        .fab-btn:hover {
+            transform: scale(1.1);
+        }
+
+        /* Tombol Scroll Top */
+        #scrollTopBtn {
+            background: var(--secondary);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+        }
+
+        #scrollTopBtn.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        /* Tombol WhatsApp Float */
+        .fab-whatsapp {
+            background-color: #25D366;
+        }
+
+        .fab-whatsapp:hover {
+            background-color: #20bd5a;
+            color: white;
+        }
+
+        .glass-card {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.01));
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 30px;
+            backdrop-filter: blur(20px);
+            height: 100%;
+            transition: transform 0.3s ease;
+        }
+
+        /* Footer */
+        footer {
+            background: #020202;
+            border-top: 1px solid #111;
+        }
+
+        footer a {
+            text-decoration: none;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        footer a:hover {
+            color: var(--secondary);
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg fixed-top navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <span style="color: var(--primary);">❖</span> Valora
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="features.html">Features</a></li>
+                    <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="reviews.html">Reviews</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="py-5 mt-5">
+        <div class="container pt-5">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <small class="text-uppercase text-info tracking-wide">Testimonials</small>
+                    <h2 class="fw-bold mb-3">Apa Kata <br> Klien Kami</h2>
+                    <div class="text-warning mb-3">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                            class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <figure class="border-start border-4 border-danger ps-3 mb-4">
+                        <blockquote class="blockquote text-white fs-5 fst-italic">
+                            "Menggunakan Valora benar-benar mengubah cara saya mengatur keuangan bisnis. Supportnya
+                            sangat responsif di WhatsApp!"
+                        </blockquote>
+                    </figure>
+                    <div class="d-flex align-items-center gap-3">
+                        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80"
+                            alt="User" class="rounded-circle border border-2 border-white" width="60" height="60">
+                        <div>
+                            <h5 class="mb-0">Chester Wardiah</h5>
+                            <small class="text-info">CEO di TechIndo</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="rounded-4 shadow-lg"
+                        style="height: 400px; background: url('https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80') center/cover; box-shadow: 20px 20px 0px rgba(167, 22, 102, 0.2);">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="pt-5 pb-3 mt-5">
+        <div class="container">
+            <div class="row g-4 mb-5">
+                <div class="col-lg-4">
+                    <a href="#" class="logo fw-bold text-white fs-4"><span style="color: var(--primary);">❖</span>
+                        Valora</a>
+                    <p class="text-white-50 mt-3 small">Your ultimate financial solution for effortless money
+                        management, secure growth, and financial freedom.</p>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <h5 class="text-white mb-3">Company</h5>
+                    <ul class="list-unstyled text-small">
+                        <li><a href="about.html" class="text-white-50 text-decoration-none mb-2 d-block">About Us</a>
+                        </li>
+                        <li><a href="#" class="text-white-50 text-decoration-none mb-2 d-block">Careers</a></li>
+                        <li><a href="blog.html" class="text-white-50 text-decoration-none mb-2 d-block">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <h5 class="text-white mb-3">Product</h5>
+                    <ul class="list-unstyled text-small">
+                        <li><a href="features.html" class="text-white-50 text-decoration-none mb-2 d-block">Features</a>
+                        </li>
+                        <li><a href="#" class="text-white-50 text-decoration-none mb-2 d-block">Security</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none mb-2 d-block">Pricing</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <h5 class="text-white mb-3">Legal</h5>
+                    <ul class="list-unstyled text-small">
+                        <li><a href="#" class="text-white-50 text-decoration-none mb-2 d-block">Privacy</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none mb-2 d-block">Terms</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="text-center pt-3 border-top border-secondary">
+                <small class="text-white-50">&copy; 2026 Valora Finance. All rights reserved.</small>
+            </div>
+        </div>
+    </footer>
+
+    <div class="fab-container">
+        <button id="scrollTopBtn" class="fab-btn">
+            <i class="fas fa-arrow-up"></i>
+        </button>
+
+        <a href="https://wa.me/6285784891585?text=Halo%20Valora,%20saya%20butuh%20bantuan" target="_blank"
+            class="fab-btn fab-whatsapp">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // 2. Logic Tombol Scroll Top
+        const scrollBtn = document.getElementById('scrollTopBtn');
+
+        // Deteksi Scroll untuk menampilkan tombol
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) { // Muncul setelah scroll 300px
+                scrollBtn.classList.add('show');
+            } else {
+                scrollBtn.classList.remove('show');
+            }
+        });
+
+        // Aksi Klik Scroll ke Atas
+        scrollBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+    </script>
+</body>
+
+</html>

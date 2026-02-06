@@ -1,58 +1,295 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Misteri Gabus Hutan - Valora Blog</title>
-    
+
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
 
     <style>
         /* --- CSS UTAMA (SAMA PERSIS DENGAN INDEX.HTML) --- */
-        :root { --primary: #a71666; --secondary: #d31638; --accent: #c5dfdf; --bg-dark: #050505; --glass-border: rgba(197, 223, 223, 0.1); }
-        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: var(--bg-dark); color: white; scroll-behavior: smooth; }
-        a { text-decoration: none; color: inherit; }
-        
+        :root {
+            --primary: #a71666;
+            --secondary: #d31638;
+            --accent: #c5dfdf;
+            --bg-dark: #050505;
+            --glass-border: rgba(197, 223, 223, 0.1);
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-dark);
+            color: white;
+            scroll-behavior: smooth;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
         /* Navbar Customization (SAMA PERSIS) */
-        .navbar { background: rgba(5, 5, 5, 0.85); backdrop-filter: blur(15px); border-bottom: 1px solid var(--glass-border); padding: 15px 0; transition: all 0.3s; }
-        .navbar-brand { font-weight: 800; color: white !important; font-size: 1.5rem; cursor: pointer; }
-        .nav-link { color: rgba(255, 255, 255, 0.7) !important; font-weight: 500; transition: 0.3s; cursor: pointer; }
-        .nav-link:hover, .nav-link.active { color: white !important; opacity: 1; }
+        .navbar {
+            background: rgba(5, 5, 5, 0.85);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 15px 0;
+            transition: all 0.3s;
+        }
+
+        .navbar-brand {
+            font-weight: 800;
+            color: white !important;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .nav-link {
+            color: rgba(255, 255, 255, 0.7) !important;
+            font-weight: 500;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: white !important;
+            opacity: 1;
+        }
 
         /* Custom Buttons (SAMA PERSIS) */
-        .btn-primary-custom { background: linear-gradient(90deg, var(--primary), var(--secondary)); color: white; border: none; border-radius: 50px; padding: 10px 30px; font-weight: 700; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(167, 22, 102, 0.4); }
-        .btn-primary-custom:hover { color: white; transform: translateY(-2px); box-shadow: 0 8px 25px rgba(211, 22, 56, 0.6); }
-        .btn-outline-custom { background: transparent; border: 2px solid var(--glass-border); color: var(--accent); border-radius: 50px; padding: 10px 30px; font-weight: 600; }
-        .btn-outline-custom:hover { border-color: var(--accent); background: rgba(197, 223, 223, 0.1); color: white; }
+        .btn-primary-custom {
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 10px 30px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(167, 22, 102, 0.4);
+        }
+
+        .btn-primary-custom:hover {
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(211, 22, 56, 0.6);
+        }
+
+        .btn-outline-custom {
+            background: transparent;
+            border: 2px solid var(--glass-border);
+            color: var(--accent);
+            border-radius: 50px;
+            padding: 10px 30px;
+            font-weight: 600;
+        }
+
+        .btn-outline-custom:hover {
+            border-color: var(--accent);
+            background: rgba(197, 223, 223, 0.1);
+            color: white;
+        }
 
         /* Style Tambahan Artikel */
-        .glass-card { background: linear-gradient(145deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.01)); border: 1px solid var(--glass-border); border-radius: 24px; padding: 20px; backdrop-filter: blur(20px); transition: 0.3s; }
-        .article-content { font-size: 1.1rem; line-height: 1.8; color: rgba(255,255,255,0.9); }
-        .article-content h2 { margin-top: 40px; margin-bottom: 20px; color: white; font-weight: 700; }
-        .article-content h3 { margin-top: 30px; margin-bottom: 15px; color: var(--accent); font-weight: 600; }
-        .toc-box { background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); border-radius: 15px; padding: 20px; margin-bottom: 30px; }
-        .toc-list { list-style: none; padding-left: 0; margin-top: 15px; display: none; }
-        .toc-list.show { display: block; }
-        .toc-list li a { color: var(--accent); opacity: 0.8; text-decoration:none; }
-        .read-also { border-left: 4px solid var(--secondary); background: rgba(211, 22, 56, 0.1); padding: 15px 20px; margin: 30px 0; }
-        blockquote { font-size: 1.3rem; font-style: italic; color: white; border-left: 4px solid var(--primary); background: linear-gradient(90deg, rgba(167, 22, 102, 0.1), transparent); padding: 20px; margin: 40px 0; }
-        .accordion-button { background: rgba(255,255,255,0.05); color: white; border: none; }
-        .accordion-button:not(.collapsed) { background: var(--primary); color: white; }
-        .accordion-body { background: rgba(0,0,0,0.3); color: white; }
-        .accordion-item { border: 1px solid var(--glass-border); background: transparent; margin-bottom: 10px; border-radius: 10px !important; overflow: hidden; }
-        .share-btn { width: 40px; height: 40px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; border: 1px solid rgba(255,255,255,0.2); margin-right: 10px; color:white; text-decoration:none; transition: 0.3s; }
-        .share-wa:hover { background: #25D366; border-color: #25D366; }
-        .img-caption { text-align: center; font-size: 0.9rem; color: gray; margin-top: 5px; margin-bottom: 30px; font-style: italic; }
-        footer { background: #020202; border-top: 1px solid #111; }
-        footer a { text-decoration: none; color: rgba(255, 255, 255, 0.6); }
-        footer a:hover { color: var(--secondary); }
-        .fab-container { position: fixed; bottom: 30px; right: 30px; z-index: 9999; display: flex; flex-direction: column; gap: 15px; align-items: center; }
-        .fab-btn { width: 50px; height: 50px; border-radius: 50%; border: none; display: flex; align-items: center; justify-content: center; font-size: 24px; color: white; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4); cursor: pointer; transition: all 0.3s; text-decoration: none; }
-        .fab-whatsapp { background-color: #25D366; }
+        .glass-card {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.01));
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 20px;
+            backdrop-filter: blur(20px);
+            transition: 0.3s;
+        }
+
+        .article-content {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .article-content h2 {
+            margin-top: 40px;
+            margin-bottom: 20px;
+            color: white;
+            font-weight: 700;
+        }
+
+        .article-content h3 {
+            margin-top: 30px;
+            margin-bottom: 15px;
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .toc-box {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+
+        .toc-list {
+            list-style: none;
+            padding-left: 0;
+            margin-top: 15px;
+            display: none;
+        }
+
+        .toc-list.show {
+            display: block;
+        }
+
+        .toc-list li a {
+            color: var(--accent);
+            opacity: 0.8;
+            text-decoration: none;
+        }
+
+        .read-also {
+            border-left: 4px solid var(--secondary);
+            background: rgba(211, 22, 56, 0.1);
+            padding: 15px 20px;
+            margin: 30px 0;
+        }
+
+        blockquote {
+            font-size: 1.3rem;
+            font-style: italic;
+            color: white;
+            border-left: 4px solid var(--primary);
+            background: linear-gradient(90deg, rgba(167, 22, 102, 0.1), transparent);
+            padding: 20px;
+            margin: 40px 0;
+        }
+
+        .accordion-button {
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+            border: none;
+        }
+
+        .accordion-button:not(.collapsed) {
+            background: var(--primary);
+            color: white;
+        }
+
+        .accordion-body {
+            background: rgba(0, 0, 0, 0.3);
+            color: white;
+        }
+
+        .accordion-item {
+            border: 1px solid var(--glass-border);
+            background: transparent;
+            margin-bottom: 10px;
+            border-radius: 10px !important;
+            overflow: hidden;
+        }
+
+        .share-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            margin-right: 10px;
+            color: white;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .share-wa:hover {
+            background: #25D366;
+            border-color: #25D366;
+        }
+
+        .img-caption {
+            text-align: center;
+            font-size: 0.9rem;
+            color: gray;
+            margin-top: 5px;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+        footer {
+            background: #020202;
+            border-top: 1px solid #111;
+        }
+
+        footer a {
+            text-decoration: none;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        footer a:hover {
+            color: var(--secondary);
+        }
+
+        .fab-container {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .fab-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: white;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .fab-whatsapp {
+            background-color: #25D366;
+        }
+
+        /* Tombol Scroll Top */
+        #scrollTopBtn {
+            background: var(--secondary);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+        }
+
+        #scrollTopBtn.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        /* Tombol WhatsApp Float */
+        .fab-whatsapp {
+            background-color: #25D366;
+        }
+
+        .fab-whatsapp:hover {
+            background-color: #20bd5a;
+            color: white;
+        }
     </style>
 </head>
+
 <body>
 
     <nav class="navbar navbar-expand-lg fixed-top navbar-dark">
@@ -64,12 +301,12 @@
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav mx-auto">
+                <ul class="navbar-nav ms-auto">
                     <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
-                    <li class="nav-item"><a class="nav-link" href="index.html#highlights">Features</a></li>
+                    <li class="nav-item"><a class="nav-link" href="features.html">Features</a></li>
                     <li class="nav-item"><a class="nav-link active" href="blog.html">Blog</a></li>
-                    <li class="nav-item"><a class="nav-link" href="index.html#testimonials">Reviews</a></li>
-                    <li class="nav-item"><a class="nav-link" href="index.html#about">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="reviews.html">Reviews</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
                 </ul>
                 <div class="d-flex gap-2 mt-3 mt-lg-0">
                     <button class="btn btn-outline-custom btn-sm">Log In</button>
@@ -108,7 +345,8 @@
                     <div class="position-sticky" style="top: 100px;">
                         <p class="small text-white-50 fw-bold mb-3">SHARE</p>
                         <div class="d-flex flex-column gap-3">
-                            <a href="https://wa.me/6285784891585?text=Baca%20Cerita%20Seru%20Mancing!" target="_blank" class="share-btn share-wa"><i class="fab fa-whatsapp"></i></a>
+                            <a href="https://wa.me/6285784891585?text=Baca%20Cerita%20Seru%20Mancing!" target="_blank"
+                                class="share-btn share-wa"><i class="fab fa-whatsapp"></i></a>
                             <a href="#" class="share-btn share-fb"><i class="fab fa-facebook-f"></i></a>
                         </div>
                     </div>
@@ -116,55 +354,79 @@
 
                 <div class="col-lg-8 article-content">
                     <div class="toc-box">
-                        <div class="toc-header d-flex justify-content-between cursor-pointer" onclick="toggleToc()" style="cursor: pointer;">
-                            <h5 class="fw-bold mb-0 text-white"><i class="fas fa-list-ul me-2 text-primary"></i> Daftar Isi</h5>
+                        <div class="toc-header d-flex justify-content-between cursor-pointer" onclick="toggleToc()"
+                            style="cursor: pointer;">
+                            <h5 class="fw-bold mb-0 text-white"><i class="fas fa-list-ul me-2 text-primary"></i> Daftar
+                                Isi</h5>
                             <i class="fas fa-chevron-down text-white-50" id="toc-icon"></i>
                         </div>
                         <ul class="toc-list" id="toc-content"></ul>
                     </div>
 
-                    <p class="lead">Minggu datang lagi. Alarm dimatikan, jadwal kosong, dan dunia seakan bilang, “santai dulu, bro.” Di tengah hari libur yang harusnya buat rebahan ini, ada satu hal menarik yang layak untuk kita lakukan yaitu pergi memancing.</p>
-                    
-                    <p>Enaknya hidup di desa yang masih asri, di sini banyak spot mancing yang <em>gacor</em> abis. Sungai, rawa, dan kolam alami tersebar di berbagai sudut desa, tinggal pilih mau ke mana. Dalam kesempatan kali ini, saya akan mancing ditemani oleh kedua teman saya, Dani dan Rian.</p>
+                    <p class="lead">Minggu datang lagi. Alarm dimatikan, jadwal kosong, dan dunia seakan bilang, “santai
+                        dulu, bro.” Di tengah hari libur yang harusnya buat rebahan ini, ada satu hal menarik yang layak
+                        untuk kita lakukan yaitu pergi memancing.</p>
+
+                    <p>Enaknya hidup di desa yang masih asri, di sini banyak spot mancing yang <em>gacor</em> abis.
+                        Sungai, rawa, dan kolam alami tersebar di berbagai sudut desa, tinggal pilih mau ke mana. Dalam
+                        kesempatan kali ini, saya akan mancing ditemani oleh kedua teman saya, Dani dan Rian.</p>
 
                     <h2>1. Persiapan dan Teknik Casting</h2>
-                    <p>Kali ini saya akan menggunakan teknik <strong>casting</strong>. Target utamanya adalah ikan gabus, atau kalau mau pakai bahasa kerennya, ikan <em>channa</em>. Ikan ini terkenal licin, galak, dan nggak gampang ditaklukkan. Sensasi strike-nya bikin nagih, apalagi kalau pakai umpan buatan.</p>
-                    
-                    <p>Saya menggunakan joran dan reel yang kemarin baru saja saya beli. Katanya sih, kalau alatnya baru, rezekinya juga ikut baru. Entah sugesti atau bukan, tapi percaya aja dulu.</p>
+                    <p>Kali ini saya akan menggunakan teknik <strong>casting</strong>. Target utamanya adalah ikan
+                        gabus, atau kalau mau pakai bahasa kerennya, ikan <em>channa</em>. Ikan ini terkenal licin,
+                        galak, dan nggak gampang ditaklukkan. Sensasi strike-nya bikin nagih, apalagi kalau pakai umpan
+                        buatan.</p>
+
+                    <p>Saya menggunakan joran dan reel yang kemarin baru saja saya beli. Katanya sih, kalau alatnya
+                        baru, rezekinya juga ikut baru. Entah sugesti atau bukan, tapi percaya aja dulu.</p>
 
                     <div class="read-also rounded">
-                        <span class="text-white">Baca Juga:</span> <a href="#">Tips Memilih Joran Pancing untuk Pemula</a>
+                        <span class="text-white">Baca Juga:</span> <a href="#">Tips Memilih Joran Pancing untuk
+                            Pemula</a>
                     </div>
 
                     <h2>2. Perjalanan Menembus Hutan</h2>
-                    <p>Setelah sarapan seadanya, kami berangkat menuju spot di tengah hutan. Perjalanan memakan waktu cukup lama karena harus ditempuh dengan jalan kaki. Tapi justru di situlah serunya. Capek terbayar sama suasana alam yang masih natural.</p>
+                    <p>Setelah sarapan seadanya, kami berangkat menuju spot di tengah hutan. Perjalanan memakan waktu
+                        cukup lama karena harus ditempuh dengan jalan kaki. Tapi justru di situlah serunya. Capek
+                        terbayar sama suasana alam yang masih natural.</p>
 
-                    <img src="https://images.unsplash.com/photo-1445964047600-cdbdb873673d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Hutan Asri" class="w-100 rounded mb-3">
+                    <img src="https://images.unsplash.com/photo-1445964047600-cdbdb873673d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                        alt="Hutan Asri" class="w-100 rounded mb-3">
                     <p class="img-caption">Suasana hutan yang menenangkan sebelum sampai di spot.</p>
 
                     <h2>3. Sensasi Strike di Rawa Mati</h2>
-                    <p>Sampai di lokasi, spot yang kami tuju ternyata lebih keren dari ekspektasi. Sebuah rawa mati yang dikelilingi pohon-pohon besar. Rian langsung nyeletuk, “Ini sih fix ada penghuninya.”</p>
-                    
+                    <p>Sampai di lokasi, spot yang kami tuju ternyata lebih keren dari ekspektasi. Sebuah rawa mati yang
+                        dikelilingi pohon-pohon besar. Rian langsung nyeletuk, “Ini sih fix ada penghuninya.”</p>
+
                     <h3>Momen "BOOM!"</h3>
-                    <p>Setelah sepuluh menit melempar, tiba-tiba terasa sambaran. Saya tahan napas. Cast ulang. Twitch... twitch... <strong>BOOM!</strong> Air pecah seketika!</p>
-                    
-                    <p>Tiba-tiba terasa ada tarikan kasar. Refleks tangan langsung nge-hook sekuat tenaga. Joran melengkung indah, reel menjerit. Ikan gabus sekitar tiga jarian berhasil didaratkan.</p>
+                    <p>Setelah sepuluh menit melempar, tiba-tiba terasa sambaran. Saya tahan napas. Cast ulang.
+                        Twitch... twitch... <strong>BOOM!</strong> Air pecah seketika!</p>
+
+                    <p>Tiba-tiba terasa ada tarikan kasar. Refleks tangan langsung nge-hook sekuat tenaga. Joran
+                        melengkung indah, reel menjerit. Ikan gabus sekitar tiga jarian berhasil didaratkan.</p>
 
                     <blockquote>
                         "Filosofi simpel yang bisa dibawa ke kehidupan nyata; kalau gagal, ya lempar lagi."
                     </blockquote>
 
                     <h2>4. Drama Sangkut dan Ikan Babon</h2>
-                    <p>Drama terjadi di jam kedua. Lure andalan Rian nyangkut di pohon tinggi. Alih-alih mancing, kami jadi tim SAR penyelamat lure. Tak lama kemudian, Dani berteriak heboh. Dia dapet strike besar! Joran melengkung parah. Setelah perjuangan tarik ulur, ikan gabus tua berwarna gelap pekat—hampir sekilo—berhasil didaratkan.</p>
+                    <p>Drama terjadi di jam kedua. Lure andalan Rian nyangkut di pohon tinggi. Alih-alih mancing, kami
+                        jadi tim SAR penyelamat lure. Tak lama kemudian, Dani berteriak heboh. Dia dapet strike besar!
+                        Joran melengkung parah. Setelah perjuangan tarik ulur, ikan gabus tua berwarna gelap
+                        pekat—hampir sekilo—berhasil didaratkan.</p>
 
                     <h2>5. Makan Siang Sederhana</h2>
-                    <p>Menjelang siang, kami istirahat di batu datar. Membuka bekal nasi bungkus lauk tempe orek. Makan sederhana begini rasanya beda level kalau di alam terbuka. Nikmatnya tiada tara.</p>
+                    <p>Menjelang siang, kami istirahat di batu datar. Membuka bekal nasi bungkus lauk tempe orek. Makan
+                        sederhana begini rasanya beda level kalau di alam terbuka. Nikmatnya tiada tara.</p>
 
                     <h2>Kesimpulan</h2>
-                    <p>Mancing jadi alasan valid buat berhenti sejenak dari dunia yang serba ngebut. Dari kegiatan ini, saya sadar liburan berkualitas nggak harus mahal. Cukup keluar rumah, masuk hutan, ketemu alam, dan melakukan hobi.</p>
+                    <p>Mancing jadi alasan valid buat berhenti sejenak dari dunia yang serba ngebut. Dari kegiatan ini,
+                        saya sadar liburan berkualitas nggak harus mahal. Cukup keluar rumah, masuk hutan, ketemu alam,
+                        dan melakukan hobi.</p>
 
                     <div class="glass-card mt-5 d-flex align-items-center gap-4">
-                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" class="rounded-circle border border-2 border-white" width="80" height="80" alt="Author">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80"
+                            class="rounded-circle border border-2 border-white" width="80" height="80" alt="Author">
                         <div>
                             <h5 class="fw-bold mb-1 text-white">Penulis Tamu</h5>
                             <small class="text-primary fw-bold text-uppercase">Hobbyist Angler</small>
@@ -182,13 +444,61 @@
         </a>
     </div>
 
-    <footer class="text-center py-4 border-top border-secondary mt-5">
-        <small class="text-white-50">&copy; 2026 Valora.</small>
+    <footer class="pt-5 pb-3 mt-5">
+        <div class="container">
+            <div class="row g-4 mb-5">
+                <div class="col-lg-4">
+                    <a href="#" class="logo fw-bold text-white fs-4"><span style="color: var(--primary);">❖</span>
+                        Valora</a>
+                    <p class="text-white-50 mt-3 small">Your ultimate financial solution for effortless money
+                        management, secure growth, and financial freedom.</p>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <h5 class="text-white mb-3">Company</h5>
+                    <ul class="list-unstyled text-small">
+                        <li><a href="#" class="text-white-50 text-decoration-none mb-2 d-block"
+                                onclick="showPage('about')">About Us</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none mb-2 d-block">Careers</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none mb-2 d-block">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <h5 class="text-white mb-3">Product</h5>
+                    <ul class="list-unstyled text-small">
+                        <li><a href="#highlights" class="text-white-50 text-decoration-none mb-2 d-block">Features</a>
+                        </li>
+                        <li><a href="#" class="text-white-50 text-decoration-none mb-2 d-block">Security</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none mb-2 d-block">Pricing</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <h5 class="text-white mb-3">Legal</h5>
+                    <ul class="list-unstyled text-small">
+                        <li><a href="#" class="text-white-50 text-decoration-none mb-2 d-block">Privacy</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none mb-2 d-block">Terms</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="text-center pt-3 border-top border-secondary">
+                <small class="text-white-50">&copy; 2026 Valora Finance. All rights reserved.</small>
+            </div>
+        </div>
     </footer>
+
+    <div class="fab-container">
+        <button id="scrollTopBtn" class="fab-btn">
+            <i class="fas fa-arrow-up"></i>
+        </button>
+
+        <a href="https://wa.me/6285784891585?text=Halo%20Valora,%20saya%20butuh%20bantuan" target="_blank"
+            class="fab-btn fab-whatsapp">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+    </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script>
-        document.addEventListener("DOMContentLoaded", function() {
+        document.addEventListener("DOMContentLoaded", function () {
             const tocList = document.getElementById("toc-content");
             document.querySelectorAll(".article-content h2, .article-content h3").forEach((header, index) => {
                 header.id = "heading-" + index;
@@ -202,6 +512,27 @@
             });
         });
         function toggleToc() { document.getElementById("toc-content").classList.toggle("show"); }
+
+        //Logic Tombol Scroll Top
+        const scrollBtn = document.getElementById('scrollTopBtn');
+
+        // Deteksi Scroll untuk menampilkan tombol
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) { // Muncul setelah scroll 300px
+                scrollBtn.classList.add('show');
+            } else {
+                scrollBtn.classList.remove('show');
+            }
+        });
+
+        // Aksi Klik Scroll ke Atas
+        scrollBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
     </script>
 </body>
+
 </html>

@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Valora</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* --- CUSTOM VARIABLES & OVERRIDES --- */
+        :root {
+            --primary: #a71666;
+            --secondary: #d31638;
+            --accent: #c5dfdf;
+            --bg-dark: #050505;
+            --glass-border: rgba(197, 223, 223, 0.1);
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-dark);
+            color: white;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Navbar Customization */
+        .navbar {
+            background: rgba(5, 5, 5, 0.85);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 15px 0;
+            transition: all 0.3s;
+        }
+
+        .navbar-brand {
+            font-weight: 800;
+            color: white !important;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .nav-link {
+            color: rgba(255, 255, 255, 0.7) !important;
+            font-weight: 500;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: white !important;
+            opacity: 1;
+        }
+
+        /* Custom Buttons */
+        .btn-primary-custom {
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 10px 30px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(167, 22, 102, 0.4);
+        }
+
+        .btn-primary-custom:hover {
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(211, 22, 56, 0.6);
+        }
+
+        .btn-outline-custom {
+            background: transparent;
+            border: 2px solid var(--glass-border);
+            color: var(--accent);
+            border-radius: 50px;
+            padding: 10px 30px;
+            font-weight: 600;
+        }
+
+        .btn-outline-custom:hover {
+            border-color: var(--accent);
+            background: rgba(197, 223, 223, 0.1);
+            color: white;
+        }
+
+        /* WhatsApp Button (Inline) */
+        .btn-wa-inline {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(37, 211, 102, 0.1);
+            color: #25D366;
+            border: 1px solid rgba(37, 211, 102, 0.3);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.3s;
+            margin-top: 15px;
+        }
+
+        .btn-wa-inline:hover {
+            background: #25D366;
+            color: black;
+        }
+
+        /* --- FLOATING ACTION BUTTONS --- */
+        .fab-container {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .fab-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: white;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-decoration: none;
+        }
+
+        .fab-btn:hover {
+            transform: scale(1.1);
+        }
+
+        /* Tombol Scroll Top */
+        #scrollTopBtn {
+            background: var(--secondary);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+        }
+
+        #scrollTopBtn.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        /* Tombol WhatsApp Float */
+        .fab-whatsapp {
+            background-color: #25D366;
+        }
+
+        .fab-whatsapp:hover {
+            background-color: #20bd5a;
+            color: white;
+        }
+
+        /* Glass Card */
+        .glass-card {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.01));
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 30px;
+            backdrop-filter: blur(20px);
+            height: 100%;
+            transition: transform 0.3s ease;
+        }
+
+        .glass-card:hover {
+            border-color: rgba(197, 223, 223, 0.3);
+            transform: translateY(-5px);
+        }
+
+        .bento-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+
+        .team-img {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border: 3px solid var(--secondary);
+            padding: 3px;
+        }
+
+        .gradient-text {
+            background: linear-gradient(90deg, #fff, var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Footer */
+        footer {
+            background: #020202;
+            border-top: 1px solid #111;
+        }
+
+        footer a {
+            text-decoration: none;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        footer a:hover {
+            color: var(--secondary);
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg fixed-top navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <span style="color: var(--primary);">❖</span> Valora
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="features.html">Features</a></li>
+                    <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+                    <li class="nav-item"><a class="nav-link" href="reviews.html">Reviews</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="about.html">About Us</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="py-5 mt-5">
+        <div class="container text-center pt-5 pb-5">
+            <h1 class="display-4 fw-bold mb-4">We Are <span class="gradient-text">Valora</span></h1>
+            <p class="lead text-white-50 mx-auto" style="max-width: 700px;">
+                Membangun masa depan keuangan yang inklusif. Kami hadir untuk menyederhanakan cara dunia bertransaksi,
+                menabung, dan berinvestasi melalui teknologi yang aman dan transparan.
+            </p>
+        </div>
+
+        <div class="container mb-5">
+            <div class="glass-card">
+                <div class="row align-items-center">
+                    <div class="col-lg-6 mb-4 mb-lg-0">
+                        <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+                            alt="Our Story" class="img-fluid rounded-4 shadow-lg opacity-75">
+                    </div>
+                    <div class="col-lg-6">
+                        <h3 class="fw-bold mb-3 text-white">Our Story</h3>
+                        <p class="text-white-50">
+                            Didirikan pada tahun 2012, Valora lahir dari rasa frustrasi terhadap sistem perbankan
+                            tradisional yang lambat dan mahal. Kami percaya bahwa setiap orang berhak atas akses
+                            keuangan yang cepat dan mudah.
+                        </p>
+                        <p class="text-white-50">
+                            Dari sebuah tim kecil di garasi hingga melayani 150+ negara, perjalanan kami didorong oleh
+                            satu tujuan: <strong>Kebebasan Finansial</strong>.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="container mb-5">
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="glass-card text-center h-100">
+                        <div class="bento-icon mx-auto"
+                            style="background: rgba(167, 22, 102, 0.2); color: var(--primary);">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                        <h3 class="fw-bold mb-3">Visi Kami</h3>
+                        <p class="text-white-50">Menjadi platform keuangan global terpercaya yang menghubungkan miliaran
+                            orang tanpa batas geografis.</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="glass-card text-center h-100">
+                        <div class="bento-icon mx-auto" style="background: rgba(52, 152, 219, 0.2); color: #3498db;">
+                            <i class="fas fa-bullseye"></i>
+                        </div>
+                        <h3 class="fw-bold mb-3">Misi Kami</h3>
+                        <p class="text-white-50">Mendobrak batasan finansial dengan menyediakan alat yang inovatif,
+                            aman, dan mudah digunakan untuk semua orang.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="container mb-5">
+            <div class="text-center mb-4">
+                <h2 class="fw-bold">Nilai Inti Kami</h2>
+            </div>
+            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
+                <div class="col">
+                    <div class="glass-card text-center h-100 py-4">
+                        <i class="fas fa-shield-alt fa-2x mb-3 text-success"></i>
+                        <h5 class="fw-bold">Keamanan</h5>
+                        <small class="text-white-50">Prioritas utama dalam setiap transaksi.</small>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="glass-card text-center h-100 py-4">
+                        <i class="fas fa-lightbulb fa-2x mb-3 text-warning"></i>
+                        <h5 class="fw-bold">Inovasi</h5>
+                        <small class="text-white-50">Selalu mencari cara yang lebih baik.</small>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="glass-card text-center h-100 py-4">
+                        <i class="fas fa-users fa-2x mb-3 text-info"></i>
+                        <h5 class="fw-bold">User First</h5>
+                        <small class="text-white-50">Desain untuk manusia, bukan mesin.</small>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="glass-card text-center h-100 py-4">
+                        <i class="fas fa-balance-scale fa-2x mb-3 text-danger"></i>
+                        <h5 class="fw-bold">Transparansi</h5>
+                        <small class="text-white-50">Tanpa biaya tersembunyi, selamanya.</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="container mb-5">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold">Meet The Team</h2>
+                <p class="text-white-50">Orang-orang di balik layar Valora.</p>
+            </div>
+            <div class="row justify-content-center text-center g-4">
+                <div class="col-6 col-md-3">
+                    <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80"
+                        class="rounded-circle team-img mb-3" alt="CEO">
+                    <h5 class="fw-bold mb-0">David Kim</h5>
+                    <small class="text-white-50">CEO & Founder</small>
+                </div>
+                <div class="col-6 col-md-3">
+                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80"
+                        class="rounded-circle team-img mb-3" alt="CTO">
+                    <h5 class="fw-bold mb-0">Sarah Jenkins</h5>
+                    <small class="text-white-50">Chief Technology Officer</small>
+                </div>
+                <div class="col-6 col-md-3">
+                    <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80"
+                        class="rounded-circle team-img mb-3" alt="COO">
+                    <h5 class="fw-bold mb-0">Michael Chen</h5>
+                    <small class="text-white-50">Head of Product</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="container pb-5">
+            <div class="glass-card p-5 text-center position-relative overflow-hidden"
+                style="border: 1px solid var(--primary);">
+                <div class="position-relative z-2">
+                    <h2 class="fw-bold mb-3">Siap Mengubah Keuangan Anda?</h2>
+                    <p class="text-white-50 mb-4 mx-auto" style="max-width: 600px;">
+                        Bergabunglah dengan 300.000+ pengguna yang telah mempercayai Valora untuk kebutuhan finansial
+                        mereka. Aman, Cepat, dan Terpercaya.
+                    </p>
+
+                    <div class="d-flex justify-content-center gap-4 mb-4 flex-wrap">
+                        <span class="d-flex align-items-center gap-2"><i class="fas fa-check-circle text-success"></i>
+                            Bank-Grade Security</span>
+                        <span class="d-flex align-items-center gap-2"><i class="fas fa-check-circle text-success"></i>
+                            24/7 Support</span>
+                        <span class="d-flex align-items-center gap-2"><i class="fas fa-check-circle text-success"></i>
+                            ISO Certified</span>
+                    </div>
+
+                    <a href="https://wa.me/6285784891585?text=Halo%20Valora,%20saya%20ingin%20bergabung"
+                        class="btn btn-primary-custom px-5">
+                        Hubungi Kami Sekarang
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="pt-5 pb-3 mt-5">
+        <div class="container">
+            <div class="row g-4 mb-5">
+                <div class="col-lg-4">
+                    <a href="#" class="logo fw-bold text-white fs-4"><span style="color: var(--primary);">❖</span>
+                        Valora</a>
+                    <p class="text-white-50 mt-3 small">Your ultimate financial solution for effortless money
+                        management, secure growth, and financial freedom.</p>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <h5 class="text-white mb-3">Company</h5>
+                    <ul class="list-unstyled text-small">
+                        <li><a href="about.html" class="text-white-50 text-decoration-none mb-2 d-block">About Us</a>
+                        </li>
+                        <li><a href="#" class="text-white-50 text-decoration-none mb-2 d-block">Careers</a></li>
+                        <li><a href="blog.html" class="text-white-50 text-decoration-none mb-2 d-block">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <h5 class="text-white mb-3">Product</h5>
+                    <ul class="list-unstyled text-small">
+                        <li><a href="features.html" class="text-white-50 text-decoration-none mb-2 d-block">Features</a>
+                        </li>
+                        <li><a href="#" class="text-white-50 text-decoration-none mb-2 d-block">Security</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none mb-2 d-block">Pricing</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <h5 class="text-white mb-3">Legal</h5>
+                    <ul class="list-unstyled text-small">
+                        <li><a href="#" class="text-white-50 text-decoration-none mb-2 d-block">Privacy</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none mb-2 d-block">Terms</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="text-center pt-3 border-top border-secondary">
+                <small class="text-white-50">&copy; 2026 Valora Finance. All rights reserved.</small>
+            </div>
+        </div>
+    </footer>
+
+    <div class="fab-container">
+        <button id="scrollTopBtn" class="fab-btn">
+            <i class="fas fa-arrow-up"></i>
+        </button>
+
+        <a href="https://wa.me/6285784891585?text=Halo%20Valora,%20saya%20butuh%20bantuan" target="_blank"
+            class="fab-btn fab-whatsapp">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // 2. Logic Tombol Scroll Top
+        const scrollBtn = document.getElementById('scrollTopBtn');
+
+        // Deteksi Scroll untuk menampilkan tombol
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) { // Muncul setelah scroll 300px
+                scrollBtn.classList.add('show');
+            } else {
+                scrollBtn.classList.remove('show');
+            }
+        });
+
+        // Aksi Klik Scroll ke Atas
+        scrollBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+    </script>
+</body>
+
+</html>
